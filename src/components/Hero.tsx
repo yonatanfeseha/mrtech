@@ -27,14 +27,15 @@ const Hero = () => {
           <br />
           BOUNDARIES
         </motion.h1>
-        
+
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
           className="text-primary-foreground/90 text-lg md:text-xl max-w-2xl mx-auto font-light tracking-wide"
         >
-          We create exceptional experiences through innovation, design, and technology
+          We create exceptional experiences through innovation, design, and
+          technology
         </motion.p>
 
         <motion.div
@@ -44,7 +45,7 @@ const Hero = () => {
           className="mt-12"
         >
           <a
-            href="#about"
+            href=""
             className="inline-flex items-center gap-2 px-8 py-4 bg-secondary text-secondary-foreground font-medium tracking-wide hover:bg-secondary/90 transition-all"
           >
             EXPLORE
@@ -54,7 +55,7 @@ const Hero = () => {
 
       {/* Scroll Indicator */}
       <motion.a
-        href="#about"
+        href=""
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.5 }}

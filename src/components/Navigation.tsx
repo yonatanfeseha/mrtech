@@ -5,7 +5,7 @@ import { Menu, X } from "lucide-react";
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("#about");
+  const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -56,7 +56,7 @@ const Navigation = () => {
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
         <motion.a
-          href="#"
+          href=""
           className="font-display text-2xl tracking-wider text-primary-foreground"
           whileHover={{ scale: 1.05 }}
           onClick={(e) => {
@@ -64,7 +64,7 @@ const Navigation = () => {
             handleScrollTo("#about");
           }}
         >
-          YOUR COMPANY
+          MR TECH
         </motion.a>
 
         {/* Desktop Menu */}
