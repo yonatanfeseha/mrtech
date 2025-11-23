@@ -1,76 +1,120 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, Instagram, Linkedin } from "lucide-react";
 
 const Contact = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <section id="contact" ref={ref} className="min-h-screen bg-primary py-24 md:py-32 flex items-center">
-      <div className="container mx-auto px-6">
+    <section
+      id="contact"
+      ref={ref}
+      className="bg-primary py-16 flex items-center"
+    >
+      <div className="container mx-auto px-6 max-w-5xl">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="max-w-4xl mx-auto text-center"
+          transition={{ duration: 0.6 }}
+          className="text-center"
         >
-          <h2 className="font-display text-6xl md:text-8xl lg:text-9xl text-primary-foreground mb-12 leading-tight">
-            LET'S TALK
+          {/* Small Title */}
+          <h2 className="font-display text-3xl md:text-4xl text-primary-foreground mb-6">
+            Contact
           </h2>
-          
-          <p className="text-primary-foreground/80 text-lg md:text-xl mb-16 max-w-2xl mx-auto">
-            Ready to start your next project? Get in touch and let's create something extraordinary together.
-          </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          {/* Compact Grid: Email / Phone / Location / Socials */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
             {[
-              { icon: Mail, label: "Email", value: "hello@company.com" },
-              { icon: Phone, label: "Phone", value: "+1 (555) 123-4567" },
-              { icon: MapPin, label: "Location", value: "New York, NY" },
+              { icon: Mail, label: "Email", value: "mrtech@gmail.com" },
+              { icon: Phone, label: "Phone", value: "+251983007657" },
+              {
+                icon: MapPin,
+                label: "Location",
+                value: "Addis Ababa, Ethiopia",
+              },
             ].map((item, index) => (
               <motion.div
                 key={item.label}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="flex flex-col items-center gap-4"
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="flex flex-col items-center gap-2"
               >
-                <item.icon className="text-accent" size={32} />
-                <div>
-                  <p className="text-primary-foreground/60 text-sm tracking-widest mb-1">
-                    {item.label}
-                  </p>
-                  <p className="text-primary-foreground font-medium">
-                    {item.value}
-                  </p>
-                </div>
+                <item.icon className="text-accent" size={24} />
+                <p className="text-primary-foreground text-sm font-medium">
+                  {item.value}
+                </p>
               </motion.div>
             ))}
+
+            {/* Social Icons in same row */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="flex items-center justify-center gap-6"
+            >
+              <a
+                href="#"
+                className="text-primary-foreground/70 hover:text-accent transition"
+              >
+                <Instagram size={24} />
+              </a>
+              <a
+                href="#"
+                className="text-primary-foreground/70 hover:text-accent transition"
+              >
+                <Linkedin size={24} />
+              </a>
+            </motion.div>
           </div>
 
-          <motion.a
-            href="mailto:hello@company.com"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="inline-flex items-center gap-2 px-12 py-5 bg-secondary text-secondary-foreground font-display text-xl tracking-wider hover:bg-secondary/90 transition-all"
+          {/* Compact Contact Form */}
+          <motion.form
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="max-w-3xl mx-auto grid grid-cols-1 gap-4 text-left"
           >
-            START A PROJECT
-          </motion.a>
+            {/* Inputs */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input
+                type="text"
+                name="name"
+                placeholder="Name"
+                className="w-full px-4 py-3 bg-primary-foreground/5 border border-primary-foreground/10 text-sm text-primary-foreground focus:outline-none focus:border-accent"
+                required
+              />
+
+              <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                className="w-full px-4 py-3 bg-primary-foreground/5 border border-primary-foreground/10 text-sm text-primary-foreground focus:outline-none focus:border-accent"
+                required
+              />
+            </div>
+
+            <textarea
+              name="message"
+              rows={4}
+              placeholder="Message"
+              className="w-full px-4 py-3 bg-primary-foreground/5 border border-primary-foreground/10 text-sm text-primary-foreground focus:outline-none focus:border-accent"
+              required
+            ></textarea>
+
+            <button
+              type="submit"
+              className="px-10 py-3 bg-secondary text-secondary-foreground font-display text-sm hover:bg-secondary/80 transition"
+            >
+              SEND
+            </button>
+          </motion.form>
         </motion.div>
       </div>
-
-      {/* Footer */}
-      <motion.footer
-        initial={{ opacity: 0 }}
-        animate={isInView ? { opacity: 1 } : {}}
-        transition={{ duration: 0.8, delay: 0.8 }}
-        className="absolute bottom-8 left-0 right-0 text-center text-primary-foreground/40 text-sm"
-      >
-        © 2024 Your Company. All rights reserved.
-      </motion.footer>
     </section>
   );
 };
