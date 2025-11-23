@@ -8,39 +8,39 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 240 10% 5%;
+    --background: 0 0% 100%;
+    --foreground: 200 100% 25%;
 
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 5%;
+    --card-foreground: 200 100% 25%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 5%;
+    --popover-foreground: 200 100% 25%;
 
-    --primary: 240 10% 5%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 200 100% 50%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 200 95% 45%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 200 100% 50%;
 
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 5% 45%;
+    --muted: 200 20% 95%;
+    --muted-foreground: 200 30% 40%;
 
-    --accent: 200 95% 45%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 200 100% 50%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 200 95% 45%;
+    --border: 200 30% 85%;
+    --input: 200 30% 85%;
+    --ring: 200 100% 50%;
 
-    --radius: 0rem;
+    --radius: 0.5rem;
 
     /* Custom portfolio tokens */
-    --hero-overlay: 240 10% 5% / 0.6;
-    --gradient-dark: linear-gradient(180deg, hsl(240 10% 5% / 0.8), hsl(240 10% 5% / 0.4));
+    --hero-overlay: 200 100% 50% / 0.15;
+    --gradient-primary: linear-gradient(135deg, hsl(200 100% 50%), hsl(200 100% 60%));
   }
 }
 
