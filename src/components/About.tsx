@@ -9,19 +9,18 @@ const About = () => {
   const services = [
     {
       number: "01",
-      title: "Software Solutions",
-      description: "Custom software development tailored to your business needs with cutting-edge technology",
+      title: "Strategy",
+      description: "Transforming visions into actionable roadmaps for success",
     },
     {
       number: "02",
-      title: "NFC Cards",
-      description: "Smart NFC card solutions through our dedicated platform - MR Card",
-      link: "https://mrcard.com"
+      title: "Design",
+      description: "Creating beautiful, functional experiences that resonate",
     },
     {
       number: "03",
-      title: "Digital Innovation",
-      description: "Transforming ideas into powerful digital experiences that drive growth",
+      title: "Development",
+      description: "Building robust solutions with cutting-edge technology",
     },
   ];
 
@@ -38,8 +37,8 @@ const About = () => {
             WHAT WE DO
           </h2>
           <p className="text-foreground/70 text-lg md:text-xl leading-relaxed max-w-3xl">
-            At MR TECH, we deliver innovative software solutions and NFC technology 
-            to empower businesses in the digital age.
+            We partner with forward-thinking organizations to create digital experiences 
+            that drive growth, inspire audiences, and shape the future.
           </p>
         </motion.div>
 
@@ -60,19 +59,9 @@ const About = () => {
               <h3 className="font-display text-3xl text-foreground mb-4 tracking-wide">
                 {service.title}
               </h3>
-              <p className="text-foreground/60 leading-relaxed mb-4">
+              <p className="text-foreground/60 leading-relaxed">
                 {service.description}
               </p>
-              {service.link && (
-                <a 
-                  href={service.link} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-primary hover:text-primary/80 transition-colors inline-flex items-center gap-2 text-sm font-medium"
-                >
-                  Visit MR Card →
-                </a>
-              )}
             </motion.div>
           ))}
         </div>
